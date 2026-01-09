@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2BTECH info & contacts</title>
+<style>
+  :root{
+    --bg:#f7faff; --card:#ffffff; --text:#222; --muted:#666;
+    --blue:#004080; --azure:#0073E6; --accent:#FF6600;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Open Sans',Arial,sans-serif;
+    background:#f4f6fc;
+    color:var(--text)
+  }
+  .container{max-width:940px;margin:24px auto;padding:16px}
+  .header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .logo{
+    width:72px;
+    height:72px;
+    background:
+      linear-gradient(135deg,
+        #0A4FFF 0%,
+        #0073E6 20%,
+        #FF8C00 45%,
+        #FFD200 65%,
+        #FF3B30 100%);
+    color:#102A43;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    border-radius:18px;
+    letter-spacing:1px;
+    font-size:24px;
+    box-shadow:0 8px 20px rgba(15,35,60,0.45);
+    border:1px solid rgba(255,255,255,0.95);
+    position:relative;
+  }
+  .logo::before{
+    content:'';
+    position:absolute;
+    inset:8px 10px;
+    border-radius:14px;
+    background:linear-gradient(145deg, rgba(255,255,255,0.8), rgba(255,255,255,0));
+    opacity:0.9;
+    pointer-events:none;
+  }
+  .logo::after{
+    content:'';
+    position:absolute;
+    inset:7px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.7);
+    pointer-events:none;
+  }
+  h1{margin:0;color:var(--blue);font-size:30px}
+  .card{
+    background:var(--card);border-radius:12px;padding:16px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.15), 0 0 8px rgba(0,0,0,0.08);
+    margin:12px 0
+  }
+  .tabs{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:8px;
+    margin-bottom:4px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.96);
+    border:1px solid rgba(0,64,128,0.06);
+    box-shadow:0 6px 20px rgba(0,0,0,0.10);
+    backdrop-filter:blur(10px);
+  }
+  .tabs label{
+    padding:8px 14px;
+    border:1px solid #dbe7ff;
+    border-radius:999px;
+    background:#fff;
+    cursor:pointer;
+    font-size:14px;
+    transition:all .18s ease-in-out;
+  }
+  .tabs label:hover{border-color:var(--azure)}
+  .panes{margin-top:12px}
+  .pane{display:none}
+  .pane h3{
+    color:var(--blue);
+    margin-top:0;margin-bottom:0;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:0.3px;
+  }
+  ul{margin:10px 0 0 18px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 6px}
+
+  /* Hide radio inputs */
+  input[name="lang"]{position:absolute;left:-9999px}
+
+  /* Show correct pane with CSS only */
+  #lang-it:checked ~ .panes .it{display:block}
+  #lang-en:checked ~ .panes .en{display:block}
+  #lang-fr:checked ~ .panes .fr{display:block}
+
+  /* Active tab styling (CSS-only) */
+  #lang-it:checked ~ .tabs label[for="lang-it"],
+  #lang-en:checked ~ .tabs label[for="lang-en"],
+  #lang-fr:checked ~ .tabs label[for="lang-fr"]{
+    background:var(--azure);
+    color:#fff;
+    border-color:var(--azure);
+    box-shadow:0 3px 10px rgba(0,0,0,.16);
+    transform:translateY(-1px) scale(1.02);
+  }
+
+  .pane p:first-of-type{margin-top:2px;}
+  .pane ul:first-of-type{margin-top:4px;}
+
+  /* 🎯 Contatti più eleganti */
+  .contact-line{
+    margin:4px 0;
+    display:flex;
+    align-items:flex-start;
+    gap:6px;
+    font-size:14px;
+  }
+  .pin-icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;
+    height:22px;
+    border-radius:999px;
+    background:rgba(0,64,128,0.06);
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .contact-text b{font-weight:600;}
+  .contact-link{
+    color:var(--azure);
+    text-decoration:none;
+    font-weight:500;
+  }
+  .contact-link:hover{text-decoration:underline;}
+
+  .sms-link{
+    margin-left:6px;
+    font-weight:600;
+    text-decoration:underline;
+  }
+  .sms-link:hover{
+    text-decoration:none;
+  }
+
+  /* Contacts emphasis: phone dominant */
+  .contacts-section{
+    background:#edf4ff;
+    border:1px solid rgba(0,115,230,0.22);
+    border-radius:14px;
+    padding:14px;
+    margin-top:10px;
+  }
+
+  /* generic contact line */
+  .contacts-section .contact-line{
+    margin:6px 0;
+  }
+
+  /* phone line - dominant, no box */
+  .contacts-section .contact-line .pin-icon{
+    background:rgba(0,64,128,0.08);
+  }
+  .contacts-section .contact-line.phone{
+    font-size:17px;
+  }
+  .contacts-section .contact-line.phone .contact-link{
+    font-weight:800;
+    color:#003366;
+  }
+
+  /* address + email highlighted */
+  .contacts-section .contact-line.highlight{
+    background:#ffffff;
+    border-radius:10px;
+    padding:8px 10px;
+  }
+  .contacts-section .contact-line.highlight .contact-link{
+    font-weight:600;
+  }
+
+
+  
+  
+  /* Unified contact color (azzurro) */
+  .contacts-section .contact-link{
+    color:#0073E6;
+  }
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">2B</div>
+      <div>
+        <h1>2BTECH SERVICES</h1>
+        <div style="font-size:12px;color:#666">Info & Servizi — Italiano / English / Français</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- Radios first so the sibling selectors work -->
+      <input type="radio" id="lang-it" name="lang" checked>
+      <input type="radio" id="lang-en" name="lang">
+      <input type="radio" id="lang-fr" name="lang">
+
+      <div class="tabs">
+        <label for="lang-it">🇮🇹 Italiano</label>
+        <label for="lang-en">🇬🇧 English</label>
+        <label for="lang-fr">🇫🇷 Français</label>
+      </div>
+
+      <div class="panes">
+        <!-- 🇮🇹 Italiano -->
+        <div class="pane it">
+          <div class="lang-title-it" style="margin-bottom:12px;font-size:15px;font-weight:600;margin:8px 0 6px;color:var(--blue);">
+            🌐 Seleziona la lingua
+          </div>
+          <h3>Chi siamo:</h3>
+          <p>Siamo una startup giovane e dinamica che offre consulenza informatica e servizi dedicati alle esigenze quotidiane delle persone.
+          Dal supporto tecnologico allo sviluppo web, fino all’assistenza nelle pratiche amministrative e di immigrazione, ti aiutiamo a
+          risolvere problemi in modo semplice, rapido e sicuro.</p>
+
+          <h3>Servizi dettagliati:</h3>
+          <ul>
+            <li><b>Informatica & Web:</b> sviluppo siti e app, e-commerce, SEO, assistenza hardware/software, migrazioni cloud.</li>
+            <li><b>Pratiche Amministrative:</b> INPS (NASPI, maternità/paternità, ISEE), Comune (carta d’identità, tessera sanitaria, codice fiscale), SPID.</li>
+            <li><b>Immigrazione:</b> permessi e carte di soggiorno (richiesta, rinnovo, conversione), cittadinanza, supporto passaporti (ambasciate/consolati), ricorsi con avvocati.</li>
+            <li><b>Viaggi:</b> prenotazione voli/treni/bus/traghetti, acquisto biglietti e abbonamenti.</li>
+            <li><b>Musica:</b> supporto al songwriting, iscrizione etichette per royalties, consulenza base per distribuzione digitale.</li>
+            <li><b>Pagamenti & Transfer:</b> invio denaro online con piattaforme sicure, supporto KYC/antifrode di base.</li>
+          </ul>
+
+          <br><br><h3>📌 Contatti:</h3><div class="cta-line" style="margin:10px 0 6px;font-weight:700;color:var(--azure);">💬 Prima consulenza <span style="font-weight:800; letter-spacing:0.5px;">GRATUITA</span> – contattaci senza impegno</div><div class="contacts-section">
+
+          <p class="contact-line highlight">
+            <span class="pin-icon">📍</span>
+            <span class="contact-text">
+              <b>Sede operativa:</b>
+              <a class="contact-link" href="https://www.google.com/maps/search/?api=1&query=Via+A.+Gramsci+302%2Ff%2C+Castel+Maggiore+BO" target="_blank" rel="noopener noreferrer">
+                Via A. Gramsci 302/f – Castel Maggiore (BO)
+              </span></a>
+            </span>
+          </p>
+          <p class="contact-line highlight">
+            <span class="pin-icon">📍</span>
+            <span class="contact-text">
+              <b>Sede di Bologna:</b>
+              <a class="contact-link" href="https://www.google.com/maps/search/?api=1&query=Via+A.+Fioravanti+20%2C+Bologna+BO" target="_blank" rel="noopener noreferrer">
+                Via A. Fioravanti 20 – Bologna (BO)
+              </span></a>
+            </span>
+          </p>
+          <p class="contact-line phone">
+            <span class="pin-icon">📞</span>
+            <span class="contact-text">
+              <b>Telefono:</b>
+              <a class="contact-link" href="tel:+393758276060"><strong>375 827 6060</strong></a>
+              
+            </span>
+          </p>
+          <p class="contact-line highlight">
+            <span class="pin-icon">📧</span>
+            <span class="contact-text">
+              <b>Email:</b>
+              <a class="contact-link" href="mailto:infotechservices17@gmail.com">infotechservices17@gmail.com</span></a>
+            </span>
+          </p></div>
+        </div>
+
+        <!-- 🇬🇧 English -->
+        <div class="pane en">
+          <div class="lang-title-en" style="margin-bottom:12px;font-size:15px;font-weight:600;margin:8px 0 6px;color:var(--blue);">
+            🌐 Select language
+          </div>
+          <h3>About us:</h3>
+          <p>We are a young, dynamic startup providing IT consulting and services for everyday needs. From tech support to web development,
+          and assistance with administrative and immigration procedures, we help you solve problems simply, quickly, and securely.</p>
+
+          <h3>Detailed services:</h3>
+          <ul>
+            <li><b>IT & Web:</b> websites and apps, e-commerce, SEO, hardware/software support, cloud migrations.</li>
+            <li><b>Administrative:</b> INPS (NASPI, maternity/paternity, ISEE), municipal services (ID card, health card, tax code), SPID.</li>
+            <li><b>Immigration:</b> residence permits/cards (request, renewal, conversion), citizenship, passport support (embassies/consulates), legal appeals with lawyers.</li>
+            <li><b>Travel:</b> bookings for flights/trains/buses/ferries, tickets and passes.</li>
+            <li><b>Music:</b> songwriting assistance, label registrations for royalties, basic guidance for digital distribution.</li>
+            <li><b>Payments & Transfer:</b> online money transfer via secure platforms, basic KYC/antifraud support.</li>
+          </ul>
+
+          
+<br><br><h3>📌 Contacts:</h3>
+<div class="cta-line" style="margin:10px 0 6px;font-weight:700;color:var(--azure);">💬 <span style="font-weight:800; letter-spacing:0.5px;">FREE</span> first consultation – contact us with no obligation</div>
+<div class="contacts-section">
+
+  <p class="contact-line highlight">
+    <span class="pin-icon">📍</span>
+    <span class="contact-text">
+      <b>Main office:</b>
+      <a class="contact-link"
+         href="https://www.google.com/maps/search/?api=1&query=Via+A.+Gramsci+302%2Ff%2C+Castel+Maggiore+BO"
+         target="_blank" rel="noopener noreferrer">
+        Via A. Gramsci 302/f – Castel Maggiore (BO)
+      </a>
+    </span>
+  </p>
+
+  <p class="contact-line highlight">
+    <span class="pin-icon">📍</span>
+    <span class="contact-text">
+      <b>Bologna office:</b>
+      <a class="contact-link"
+         href="https://www.google.com/maps/search/?api=1&query=Via+A.+Fioravanti+20%2C+Bologna+BO"
+         target="_blank" rel="noopener noreferrer">
+        Via A. Fioravanti 20 – Bologna (BO)
+      </a>
+    </span>
+  </p>
+
+  <p class="contact-line phone">
+    <span class="pin-icon">📞</span>
+    <span class="contact-text">
+      <b>Phone:</b>
+      <a class="contact-link" href="tel:+393758276060">
+        <strong>375 827 6060</strong>
+      </a>
+    </span>
+  </p>
+
+  <p class="contact-line highlight">
+    <span class="pin-icon">📧</span>
+    <span class="contact-text">
+      <b>Email:</b>
+      <a class="contact-link" href="mailto:infotechservices17@gmail.com">
+        infotechservices17@gmail.com
+      </a>
+    </span>
+  </p>
+
+</div>
+
+        </div>
+
+        <!-- 🇫🇷 Français -->
+        <div class="pane fr">
+          <div class="lang-title-fr" style="margin-bottom:12px;font-size:15px;font-weight:600;margin:8px 0 6px;color:var(--blue);">
+            🌐 Sélectionnez la langue
+          </div>
+          <h3>Qui sommes-nous:</h3>
+          <p>Nous sommes une jeune startup dynamique proposant du conseil informatique et des services pour les besoins du quotidien.
+          Du support technique au développement web, jusqu’à l’aide pour les démarches administratives et d’immigration,
+          nous vous aidons à résoudre les problèmes de manière simple, rapide et sûre.</p>
+
+          <h3>Services détaillés:</h3>
+          <ul>
+            <li><b>Informatique & Web :</b> sites et applis, e-commerce, SEO, assistance matériel/logiciel, migrations cloud.</li>
+            <li><b>Administratif :</b> INPS (NASPI, maternité/paternité, ISEE), mairie (carte d’identité, carte de santé, code fiscal), SPID.</li>
+            <li><b>Immigration :</b> titres/séjours (demande, renouvellement, conversion), citoyenneté, passeports (ambassades/consulats), recours avec avocats.</li>
+            <li><b>Voyages :</b> réservations avions/trains/bus/ferries, billets et abonnements.</li>
+            <li><b>Musique :</b> assistance au songwriting, inscription labels pour royalties, conseils de base pour la distribution digitale.</li>
+            <li><b>Paiements & Transferts :</b> envoi d’argent en ligne via plateformes sécurisées, support KYC/antifraude basique.</li>
+          </ul>
+
+          
+<br><br><h3>📌 Contacts:</h3>
+          <div class="cta-line" style="margin:10px 0 6px;font-weight:700;color:var(--azure);">💬 Première consultation <span style="font-weight:800; letter-spacing:0.5px;">GRATUITE</span> – contactez-nous sans engagement</div>
+          <div class="contacts-section">
+
+            <p class="contact-line highlight">
+              <span class="pin-icon">📍</span>
+              <span class="contact-text">
+                <b>Siège opérationnel :</b>
+                <a class="contact-link"
+                   href="https://www.google.com/maps/search/?api=1&query=Via+A.+Gramsci+302%2Ff%2C+Castel+Maggiore+BO"
+                   target="_blank" rel="noopener noreferrer">
+                  Via A. Gramsci 302/f – Castel Maggiore (BO)
+                </a>
+              </span>
+            </p>
+
+            <p class="contact-line highlight">
+              <span class="pin-icon">📍</span>
+              <span class="contact-text">
+                <b>Bureau de Bologne :</b>
+                <a class="contact-link"
+                   href="https://www.google.com/maps/search/?api=1&query=Via+A.+Fioravanti+20%2C+Bologna+BO"
+                   target="_blank" rel="noopener noreferrer">
+                  Via A. Fioravanti 20 – Bologna (BO)
+                </a>
+              </span>
+            </p>
+
+            <p class="contact-line phone">
+              <span class="pin-icon">📞</span>
+              <span class="contact-text">
+                <b>Téléphone :</b>
+                <a class="contact-link" href="tel:+393758276060">
+                  <strong>375 827 6060</strong>
+                </a>
+              </span>
+            </p>
+
+            <p class="contact-line highlight">
+              <span class="pin-icon">📧</span>
+              <span class="contact-text">
+                <b>Email :</b>
+                <a class="contact-link" href="mailto:infotechservices17@gmail.com">
+                  infotechservices17@gmail.com
+                </a>
+              </span>
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2BTECH SERVICES</footer>
+  </div>
+</body>
+</html>
